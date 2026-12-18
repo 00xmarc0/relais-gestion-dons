@@ -1,0 +1,60 @@
+name: relais-associations
+services:
+  annuaire:
+    build:
+      context: .
+      args:
+        MODULE: annuaire
+  identite:
+    build:
+      context: .
+      args:
+        MODULE: identite
+    environment:
+      REGISTRY_URL: http://annuaire:8761/eureka/
+      DATA_DIR: /data
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@association.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Renseigner ADMIN_PASSWORD dans .env}
+    volumes:
+      - identite-data:/data
+    depends_on:
+      - annuaire
+  repertoire:
+    build:
+      context: .
+      args:
+        MODULE: repertoire
+    environment:
+      REGISTRY_URL: http://annuaire:8761/eureka/
+      DATA_DIR: /data
+    volumes:
+      - repertoire-data:/data
+    depends_on:
+      - annuaire
+  collecte:
+    build:
+      context: .
+      args:
+        MODULE: collecte
+    environment:
+      REGISTRY_URL: http://annuaire:8761/eureka/
+      DATA_DIR: /data
+    volumes:
+      - collecte-data:/data
+    depends_on:
+      - annuaire
+  passerelle:
+    build:
+      context: .
+      args:
+        MODULE: passerelle
+    environment:
+      REGISTRY_URL: http://annuaire:8761/eureka/
+    depends_on:
+      - annuaire
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  identite-data:
+  repertoire-data:
+  collecte-data:

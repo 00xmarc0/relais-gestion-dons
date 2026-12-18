@@ -1,0 +1,18 @@
+**/target/
+data/
+.env
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Java / Maven
+**/target/
+
+# Environment and secrets
+.env
+*.log
+
+# Local data
+data/

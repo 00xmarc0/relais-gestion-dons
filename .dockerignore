@@ -1,0 +1,7 @@
+**/target
+**/data
+docs
+postman
+.env
+*.zip
+.git

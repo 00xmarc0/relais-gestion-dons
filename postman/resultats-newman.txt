@@ -1,0 +1,193 @@
+newman
+
+Relais | Associations et dons
+
+❏ 01 · Connexion et contrôle des accès
+↳ Accès sans session
+  GET http://localhost:8080/api/dons [401 Unauthorized, 48B, 21ms]
+  ✓  HTTP 401
+
+↳ Connexion administrateur
+  POST http://localhost:8080/api/auth/login [200 OK, 287B, 93ms]
+  ✓  HTTP 200
+
+↳ Mon profil
+  GET http://localhost:8080/api/auth/me [200 OK, 195B, 12ms]
+  ✓  HTTP 200
+
+❏ Utilisateurs
+↳ Créer
+  POST http://localhost:8080/api/utilisateurs [201 Created, 217B, 153ms]
+  ✓  HTTP 201
+
+↳ Lister
+  GET http://localhost:8080/api/utilisateurs [200 OK, 294B, 51ms]
+  ✓  HTTP 200
+
+↳ Consulter
+  GET http://localhost:8080/api/utilisateurs/2 [200 OK, 212B, 45ms]
+  ✓  HTTP 200
+
+↳ Modifier
+  PUT http://localhost:8080/api/utilisateurs/2 [200 OK, 221B, 101ms]
+  ✓  HTTP 200
+
+↳ Connexion gestionnaire
+  POST http://localhost:8080/api/auth/login [200 OK, 313B, 91ms]
+  ✓  HTTP 200
+
+↳ Gestion des utilisateurs interdite
+  GET http://localhost:8080/api/utilisateurs [403 Forbidden, 262B, 39ms]
+  ✓  HTTP 403
+
+❏ Associations
+↳ Créer
+  POST http://localhost:8080/api/associations [201 Created, 206B, 23ms]
+  ✓  HTTP 201
+
+↳ Lister
+  GET http://localhost:8080/api/associations [200 OK, 523B, 22ms]
+  ✓  HTTP 200
+
+↳ Consulter
+  GET http://localhost:8080/api/associations/4 [200 OK, 201B, 19ms]
+  ✓  HTTP 200
+
+↳ Modifier
+  PUT http://localhost:8080/api/associations/4 [200 OK, 210B, 32ms]
+  ✓  HTTP 200
+
+❏ Donateurs
+↳ Créer
+  POST http://localhost:8080/api/donateurs [201 Created, 195B, 33ms]
+  ✓  HTTP 201
+
+↳ Lister
+  GET http://localhost:8080/api/donateurs [200 OK, 518B, 18ms]
+  ✓  HTTP 200
+
+↳ Consulter
+  GET http://localhost:8080/api/donateurs/5 [200 OK, 190B, 25ms]
+  ✓  HTTP 200
+
+↳ Modifier
+  PUT http://localhost:8080/api/donateurs/5 [200 OK, 199B, 24ms]
+  ✓  HTTP 200
+
+❏ Campagnes
+↳ Créer
+  POST http://localhost:8080/api/campagnes [201 Created, 241B, 23ms]
+  ✓  HTTP 201
+
+↳ Lister
+  GET http://localhost:8080/api/campagnes [200 OK, 635B, 21ms]
+  ✓  HTTP 200
+
+↳ Consulter
+  GET http://localhost:8080/api/campagnes/4 [200 OK, 239B, 22ms]
+  ✓  HTTP 200
+
+↳ Modifier
+  PUT http://localhost:8080/api/campagnes/4 [200 OK, 245B, 36ms]
+  ✓  HTTP 200
+
+❏ Dons
+↳ Créer
+  POST http://localhost:8080/api/dons [201 Created, 196B, 41ms]
+  ✓  HTTP 201
+
+↳ Lister
+  GET http://localhost:8080/api/dons [200 OK, 676B, 45ms]
+  ✓  HTTP 200
+
+↳ Consulter
+  GET http://localhost:8080/api/dons/7 [200 OK, 194B, 34ms]
+  ✓  HTTP 200
+
+↳ Modifier
+  PUT http://localhost:8080/api/dons/7 [200 OK, 191B, 62ms]
+  ✓  HTTP 200
+
+❏ 07 · Règles métier et rapports
+↳ Association liée à une campagne
+  DELETE http://localhost:8080/api/associations/4 [409 Conflict, 284B, 58ms]
+  ✓  HTTP 409
+
+↳ Don nul
+  POST http://localhost:8080/api/dons [400 Bad Request, 289B, 93ms]
+  ✓  HTTP 400
+
+↳ Donateur inexistant
+  POST http://localhost:8080/api/dons [422 Unprocessable Entity, 275B, 37ms]
+  ✓  HTTP 422
+
+↳ Date hors campagne
+  POST http://localhost:8080/api/dons [409 Conflict, 271B, 32ms]
+  ✓  HTTP 409
+
+↳ Bilan filtré
+  GET http://localhost:8080/api/rapports?debut=2026-12-10&fin=2026-12-10 [200 OK, 222B, 29ms]
+  ✓  HTTP 200
+  ✓  Contribution après modification
+
+↳ Période inversée
+  GET http://localhost:8080/api/rapports?debut=2026-01-02&fin=2026-01-01 [400 Bad Request, 259B, 16ms]
+  ✓  HTTP 400
+
+❏ 08 · Suppression, archivage et déconnexion
+↳ Retirer · dons
+  DELETE http://localhost:8080/api/dons/7 [204 No Content, 64B, 28ms]
+  ✓  HTTP 204
+
+↳ Don supprimé
+  GET http://localhost:8080/api/dons/7 [404 Not Found, 250B, 19ms]
+  ✓  HTTP 404
+
+↳ Retirer · campagnes
+  DELETE http://localhost:8080/api/campagnes/4 [204 No Content, 64B, 18ms]
+  ✓  HTTP 204
+
+↳ Campagne archivée
+  GET http://localhost:8080/api/campagnes/4 [200 OK, 247B, 18ms]
+  ✓  HTTP 200
+  ✓  Historique conservé
+
+↳ Retirer · donateurs
+  DELETE http://localhost:8080/api/donateurs/5 [204 No Content, 64B, 19ms]
+  ✓  HTTP 204
+
+↳ Retirer · associations
+  DELETE http://localhost:8080/api/associations/4 [204 No Content, 64B, 20ms]
+  ✓  HTTP 204
+
+↳ Retirer · utilisateurs
+  DELETE http://localhost:8080/api/utilisateurs/2 [204 No Content, 64B, 29ms]
+  ✓  HTTP 204
+
+↳ Déconnexion
+  POST http://localhost:8080/api/auth/logout [204 No Content, 64B, 11ms]
+  ✓  HTTP 204
+
+↳ Session révoquée
+  GET http://localhost:8080/api/dons [401 Unauthorized, 48B, 11ms]
+  ✓  HTTP 401
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                40 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                40 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                42 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 2s                                          │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 5.16kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 38ms [min: 11ms, max: 153ms, s.d.: 29ms] │
+└─────────────────────────────────────────────────────────────────┘
