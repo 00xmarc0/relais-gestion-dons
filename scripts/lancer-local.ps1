@@ -1,3 +1,4 @@
+
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 Get-Command mvn, java -ErrorAction Stop | Out-Null
